@@ -1,14 +1,19 @@
-import React from 'react'
-import Sidebar from './components/sidebar/sidebar'
-import Main from './components/main/main'
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Login from "./pages/login.jsx";
+import Signup from "./pages/signup.jsx";
+import Home from "./pages/home.jsx";
+import "./styles.css";
 
-const App = () => {
+
+export default function App() {
   return (
-    <>
-      <Sidebar/>
-      <Main/>
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/home" element={<Home />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-export default App

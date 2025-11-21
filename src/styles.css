@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Background for login/signup */
+.auth-page {
+  height: 100vh;
+  background: linear-gradient(135deg, #0b0f29, #1d2b64, #4b79a1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glassmorphism box */
+.glass {
+  width: 380px;
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  color: white;
+  text-align: center;
+}
+
+.glass h1 {
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 28px;
+}
+
+.glass input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+.glass button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #4b79ff;
+  color: white;
+  font-weight: 600;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.glass button:hover {
+  background: #3455db;
+}
+
+.switch {
+  margin-top: 10px;
+  cursor: pointer;
+  color: #87cefa;
+}
+
+.switch b {
+  color: white;
+}
+
+/* Home page full layout */
+.home-page {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: #0f0f0f;
+  color: white;
+}
