@@ -4,7 +4,7 @@ import { assets } from "../../assets/assets";
 import { Context } from "../../context/context.jsx";
 
 
-const Main = () => {
+const Main = ({userName}) => {
     const { 
     onSent, 
     recentPrompt, 
@@ -25,7 +25,7 @@ const Main = () => {
                 {!showResult
                 ?<>
                 <div className="greet">
-                    <p><span>Hello, Dev</span></p>
+                    <p><span>Hello, {userName}</span></p>
                     <p>How can I assist you today?</p>
                 </div>
                 <div className="cards">

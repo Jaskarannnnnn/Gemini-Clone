@@ -1,30 +1,36 @@
-import { GoogleGenAI } from "@google/genai";
+// frontend/src/config/gemini.js
+// This file ONLY talks to our backend, it does NOT call Google directly.
 
-// ⚠️ IMPORTANT: Replace with your actual Gemini API key.
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
-// Initialize the GoogleGenAI client with the API key
-// 'ai' is the client instance.
-const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
+let authToken = null;
 
-/**
- * Sends a prompt to the Gemini model and returns the response text.
- * @param {string} prompt The user's input.
- * @returns {Promise<string>} The model's response text.
- */
+export function setAuthToken(token) {
+  authToken = token;
+}
+
 export async function runChat(prompt) {
   try {
-    // FIX: Use the 'ai.models.generateContent' method directly
-    // This is the common pattern for the new @google/genai SDK.
-    const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash", // Specify the model here
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
+    const res = await fetch(`${API_BASE_URL}/api/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+      },
+      body: JSON.stringify({ prompt }),
     });
 
-    return response.text;
-  } catch (error) {
-    // If an error still occurs, it's likely a network/API key/caching issue
-    console.error("Error in runChat:", error);
-    return "I apologize, but I encountered an error. Please try again.";
+    const data = await res.json();
+
+    if (!res.ok) {
+      console.error("Chat backend error:", data);
+      return data.message || "Chat server error";
+    }
+
+    return data.response;
+  } catch (err) {
+    console.error("runChat error:", err);
+    return "Chat server error";
   }
 }
